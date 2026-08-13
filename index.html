@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17101c" />
+    <title>তোমার জন্য, একটু নরম করে বলা কথা</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <div class="opening" id="opening">
+      <div class="opening__corner opening__corner--one"></div>
+      <div class="opening__corner opening__corner--two"></div>
+      <p class="eyebrow">FOR A VERY SPECIAL SENIOR FRIEND</p>
+      <div class="opening__heart">✦</div>
+      <h1>কিছু কথা,<br /><em>যা ঠিক সময়ে বলা হয়নি</em></h1>
+      <p class="opening__note">তিনটি ছোট্ট পাতা আছে। ধীরে ধীরে দেখো।</p>
+      <button class="start-button" id="startButton"><span>খুলো</span><i>↗</i></button>
+    </div>
+
+    <main class="story" id="story" aria-live="polite">
+      <header class="topbar">
+        <button class="brand" data-go="0" aria-label="প্রথম পাতায় ফিরে যাও">একটু কথা <span>✦</span></button>
+        <div class="page-count"><span id="pageNumber">01</span><i></i><span>03</span></div>
+        <button class="sound-toggle" id="soundToggle" aria-pressed="false"><span class="sound-bars"><b></b><b></b><b></b><b></b></span><span>সুর চালু করো</span></button>
+      </header>
+
+      <div class="story-dots" aria-label="পাতা নির্বাচন">
+        <button class="dot is-active" data-go="0"><span>01</span><i></i></button>
+        <button class="dot" data-go="1"><span>02</span><i></i></button>
+        <button class="dot" data-go="2"><span>03</span><i></i></button>
+      </div>
+
+      <div class="pages" id="pages">
+        <section class="page page--one" data-page="0">
+          <div class="page__inside">
+            <p class="eyebrow reveal">PAGE ONE — THE PERSON WHO FEELS TOO MUCH</p>
+            <div class="page-one__layout">
+              <div class="page-one__copy">
+                <p class="small-caption reveal">প্রিয় সিনিয়র বেস্ট ফ্রেন্ড,</p>
+                <h2 class="hero-title reveal">তুমি আসলে<br /><em>একটা উপন্যাস।</em></h2>
+                <p class="intro reveal">তোমাকে এক পৃষ্ঠায় বলা যায় না—কখনো শান্ত কোনো লাইন, কখনো একটু রাগী কমা, আবার কখনো এমন এক নীরবতা যেটা ভীষণ আপন।</p>
+                <div class="pinned-note reveal">
+                  <span class="pin">✦</span>
+                  <p>তোমার অনুভূতিগুলোকে<br />সবসময় গুরুত্ব দিয়ে শুনতে চাই।</p>
+                </div>
+              </div>
+              <div class="portrait-stage reveal" data-parallax="18">
+                <div class="orbit orbit--one"></div><div class="orbit orbit--two"></div>
+                <div class="photo-frame photo-frame--hero"><img src="assets/her-01.png" alt="তোমার প্রতিকৃতি" /></div>
+                <div class="mini-card mini-card--sun">ভীষণ<br /><strong>মায়াবী</strong></div>
+                <div class="tiny-star">✦</div>
+                <p class="image-label">THE ONE WHO MAKES<br />EVERYTHING FEEL REAL</p>
+              </div>
+            </div>
+            <p class="scroll-hint">পরের পাতায় যেতে স্ক্রল করো <span>↓</span></p>
+          </div>
+        </section>
+
+        <section class="page page--two" data-page="1">
+          <div class="page__inside">
+            <p class="eyebrow reveal">PAGE TWO — ALL YOUR LITTLE CHAPTERS</p>
+            <div class="page-two__head">
+              <h2 class="display-title reveal">তোমার<br /><em>অভিমানও</em> কত আপন।</h2>
+              <p class="side-copy reveal">মাঝে মাঝে আমাদের কথা কাটাকাটি হয়। অথচ শেষে, আবার সেই চেনা কথাতেই মন নরম হয়ে যায়। কারণ এই বন্ধুত্বটা হারিয়ে ফেলার মতো নয়।</p>
+            </div>
+            <div class="memory-strip">
+              <article class="memory-card memory-card--wide reveal" data-parallax="10">
+                <img src="assets/her-02.png" alt="একটি মজার মুহূর্ত" />
+                <div class="tape"></div><p>রাগ করলে তোমার<br />এই এক্সপ্রেশনটা…</p><span>01</span>
+              </article>
+              <article class="memory-card reveal" data-parallax="16">
+                <img src="assets/her-03.png" alt="তোমার সুন্দর ছবি" />
+                <p>শুধু বললেই হবে না—<br />নিজেকে একটু কম কষ্ট দিও।</p><span>02</span>
+              </article>
+              <article class="quote-card reveal">
+                <span class="quote-mark">“</span>
+                <p>তোমার প্রিয়<br />উপন্যাসের মতোই<br /><em>তোমার ভেতরেও</em><br />একটা পুরো পৃথিবী আছে।</p>
+                <small>— A NOTE FROM THE BOOK-LOVER</small>
+              </article>
+              <article class="memory-card memory-card--last reveal" data-parallax="12">
+                <img src="assets/her-04.png" alt="তোমার আরেকটি মুহূর্ত" />
+                <div class="scribble">সবচেয়ে<br />সুন্দর ✦</div><span>03</span>
+              </article>
+            </div>
+            <div class="playful-note reveal"><span>মন পড়া যায় না—</span> কিন্তু তোমার মন খারাপ হলে, আমি অন্তত চেষ্টা করে পাশে থাকতে চাই।</div>
+          </div>
+        </section>
+
+        <section class="page page--three" data-page="2">
+          <div class="page__inside">
+            <p class="eyebrow reveal">PAGE THREE — THE PART I MEANT MOST</p>
+            <div class="final-layout">
+              <div class="final-photos">
+                <div class="photo-frame photo-frame--me photo-frame--back reveal" data-parallax="8"><img src="assets/me-03.jpg" alt="আমার ছবি" /></div>
+                <div class="photo-frame photo-frame--me photo-frame--front reveal" data-parallax="15"><img src="assets/me-02.jpg" alt="আমার ছবি" /></div>
+                <p class="made-by reveal">made with<br /><strong>honest feelings</strong> <span>✦</span></p>
+              </div>
+              <div class="letter reveal">
+                <div class="letter__fold"></div>
+                <p class="letter__date">A SMALL, HONEST NOTE</p>
+                <h2>আমি সত্যিই<br /><em>দুঃখিত।</em></h2>
+                <p>কোনো কথায় বা কোনো আচরণে যদি তোমার মন খারাপ হয়ে থাকে—তার জন্য আমাকে ক্ষমা করে দিও। আমি সবসময় ঠিকভাবে বুঝতে পারি না, কিন্তু তোমার কষ্টটা কখনোই ছোট করে দেখতে চাই না।</p>
+                <p>তুমি রাগ করো, অভিমান করো, একটু সময় নাও—সবই মানি। শুধু এতটুকু জেনো: তোমার জন্য আমার দরজা, আমার মন, আর কথা বলার সময়টা সবসময় খোলা।</p>
+                <p class="letter__sign">— তোমার বই-পাগল বন্ধু</p>
+                <button class="forgive-button" id="forgiveButton"><span>একটু হাসবে?</span><i>✦</i></button>
+              </div>
+            </div>
+            <div class="after-message" id="afterMessage" aria-live="polite"><span>✦</span><p>এই তো… তোমার হাসিটাই তো সবচেয়ে প্রিয়।</p></div>
+            <button class="video-button reveal" id="videoButton"><span class="video-button__icon">▶</span> ৪৫ সেকেন্ডের স্মৃতি-ভিডিও তৈরি করো</button>
+            <p class="video-help reveal">নিজের ফোনে বা কম্পিউটারে এই পেজটি খুলে বোতামটি চাপলে মিউজিকসহ ভিডিওটি ডাউনলোড হবে।</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="mobile-nav">
+        <button data-go="0" class="is-active">কথা</button><button data-go="1">পাতা</button><button data-go="2">চিঠি</button>
+      </div>
+    </main>
+
+    <div class="video-modal" id="videoModal" aria-hidden="true">
+      <div class="video-modal__box">
+        <span class="loader-heart">✦</span>
+        <h3 id="videoStatus">স্মৃতি-ভিডিও সাজানো হচ্ছে…</h3>
+        <p id="videoProgress">একটু সময় দাও, প্রতিটি ফ্রেমে অনুভূতি বসছে।</p>
+      </div>
+    </div>
+
+    <audio id="memoryAudio" loop preload="auto"><source src="assets/memory-song.weba" type="audio/webm" /></audio>
+    <script src="script.js"></script>
+  </body>
+</html>
